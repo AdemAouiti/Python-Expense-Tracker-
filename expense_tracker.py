@@ -15,6 +15,14 @@ def show_expenses():
 def show_total():
     pass
 
+def show_average():
+    if not expenses:
+        print("No expenses recorded.")
+        return
+    total = sum(item["amount"] for item in expenses)
+    average = total / len(expenses)
+    print(f"Average expense: {average:.2f}")
+=======
 def delete_expense():
     if not expenses:
         print("No expenses to delete.")
@@ -39,7 +47,7 @@ def main():
         print("2. View expenses")
         print("3. Show total")
         print("4. Exit")
-        print("5. Delete an expense")
+        print("5. Show average")
         choice = input("Your choice: ")
         if choice == "1":
             add_expense()
@@ -51,7 +59,7 @@ def main():
             print("Goodbye!")
             break
         elif choice == "5":
-            delete_expense()
+            show_average()
         else:
             print("Invalid choice.")
 
